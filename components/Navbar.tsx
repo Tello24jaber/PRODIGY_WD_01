@@ -63,52 +63,38 @@ export default function Navbar() {
     };
   }, [isMobileMenuOpen]);
 
-  // Focus trap for mobile menu
-  useEffect(() => {
-    if (isMobileMenuOpen && mobileMenuRef.current) {
-      const focusableElements = mobileMenuRef.current.querySelectorAll(
-        'a[href], button'
-      );
-      const firstElement = focusableElements[0] as HTMLElement;
-      const lastElement = focusableElements[focusableElements.length - 1] as HTMLElement;
-
-      const handleTab = (e: KeyboardEvent) => {
-        if (e.key !== 'Tab') return;
-
-        if (e.shiftKey) {
-          if (document.activeElement === firstElement) {
-            e.preventDefault();
-            lastElement.focus();
-          }
-        } else {
-          if (document.activeElement === lastElement) {
-            e.preventDefault();
-            firstElement.focus();
-          }
-        }
-      };
-
-      document.addEventListener('keydown', handleTab);
-      firstElement?.focus();
-
-      return () => document.removeEventListener('keydown', handleTab);
-    }
-  }, [isMobileMenuOpen]);
-
   const navLinks = [
     { href: '#hero', label: 'Home' },
     { href: '#features', label: 'Features' },
-    { href: '#testimonial', label: 'Testimonials' },
+    { href: '#testimonial', label: 'Feedbacks' },
     { href: '#cta', label: 'Get Started' },
   ];
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleMobileNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
-    const href = e.currentTarget.getAttribute('href');
-    if (href) {
-      const target = document.querySelector(href);
-      target?.scrollIntoView({ behavior: 'smooth' });
-      setIsMobileMenuOpen(false);
+    setIsMobileMenuOpen(false);
+    
+    // Small delay to let menu close animation start
+    setTimeout(() => {
+      const element = document.querySelector(href);
+      if (element) {
+        const offsetTop = element.getBoundingClientRect().top + window.pageYOffset - 80;
+        window.scrollTo({
+          top: offsetTop,
+          behavior: 'smooth'
+        });
+      }
+    }, 100);
+  };
+
+  const scrollToSection = (sectionId: string) => {
+    const element = document.querySelector(sectionId);
+    if (element) {
+      const offsetTop = element.getBoundingClientRect().top + window.pageYOffset - 80;
+      window.scrollTo({
+        top: offsetTop,
+        behavior: 'smooth'
+      });
     }
   };
 
@@ -126,31 +112,32 @@ export default function Navbar() {
       <div className="container">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <a
-            href="#hero"
-            onClick={handleNavClick}
-            className="text-xl md:text-2xl font-bold text-primary dark:text-primary-dark hover:text-primary-hover dark:hover:text-primary transition-colors"
+          <button
+            type="button"
+            onClick={() => scrollToSection('#hero')}
+            className="text-xl md:text-2xl font-bold text-primary dark:text-primary-dark hover:text-primary-hover dark:hover:text-primary transition-colors cursor-pointer bg-transparent border-0"
             aria-label="ProdigyTech Home"
           >
             ProdigyTech
-          </a>
+          </button>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (
-              <a
+              <button
                 key={link.href}
-                href={link.href}
-                onClick={handleNavClick}
-                className="text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark transition-colors relative py-2 nav-link"
+                type="button"
+                onClick={() => scrollToSection(link.href)}
+                className="text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark transition-colors relative py-2 nav-link bg-transparent border-0"
               >
                 {link.label}
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary dark:bg-primary-dark transition-all duration-300 nav-underline" />
-              </a>
+              </button>
             ))}
             
             {/* Dark Mode Toggle - Desktop */}
             <button
+              type="button"
               onClick={toggleDarkMode}
               className="p-2 text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark transition-colors rounded-lg hover:bg-primary/10 dark:hover:bg-primary-dark/10"
               aria-label="Toggle dark mode"
@@ -187,6 +174,7 @@ export default function Navbar() {
           <div className="md:hidden flex items-center gap-2">
             {/* Dark Mode Toggle - Mobile */}
             <button
+              type="button"
               onClick={toggleDarkMode}
               className="p-2 text-ink dark:text-ink-dark hover:text-primary dark:hover:text-primary-dark transition-colors"
               aria-label="Toggle dark mode"
@@ -220,6 +208,7 @@ export default function Navbar() {
 
             {/* Mobile Menu Button */}
             <button
+              type="button"
               ref={hamburgerRef}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="p-2 text-ink dark:text-ink-dark hover:text-primary dark:hover:text-primary-dark transition-colors"
@@ -257,18 +246,18 @@ export default function Navbar() {
             transition={{ duration: 0.2 }}
             className="md:hidden bg-surface dark:bg-surface-card-dark border-t border-border dark:border-border-dark"
           >
-            <div className="container py-4 space-y-2">
+            <nav className="container py-4 space-y-2">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={handleNavClick}
-                  className="block px-4 py-2 text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark hover:bg-primary/5 dark:hover:bg-primary-dark/10 rounded-lg transition-colors"
+                  onClick={(e) => handleMobileNavClick(e, link.href)}
+                  className="block px-4 py-2 text-muted dark:text-muted-dark hover:text-ink dark:hover:text-ink-dark hover:bg-primary/5 dark:hover:bg-primary-dark/10 rounded-lg transition-colors cursor-pointer"
                 >
                   {link.label}
                 </a>
               ))}
-            </div>
+            </nav>
           </motion.div>
         )}
       </AnimatePresence>
