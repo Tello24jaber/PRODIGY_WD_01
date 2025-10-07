@@ -14,17 +14,17 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-ink mb-6 leading-tight"
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-ink dark:text-ink-dark mb-6 leading-tight"
           >
             Modern Solutions for{' '}
-            <span className="text-primary">Modern Problems</span>
+            <span className="text-primary dark:text-primary-dark">Modern Problems</span>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-lg sm:text-xl md:text-2xl text-muted mb-10 max-w-2xl mx-auto"
+            className="text-lg sm:text-xl md:text-2xl text-muted dark:text-muted-dark mb-10 max-w-2xl mx-auto"
           >
             Transform your business with cutting-edge technology solutions. Fast,
             secure, and built for scale.
@@ -42,7 +42,7 @@ export default function Hero() {
                 e.preventDefault();
                 document.querySelector('#cta')?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="inline-flex items-center justify-center px-8 py-4 text-base font-medium text-white bg-primary hover:bg-primary-dark rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200"
+              className="inline-flex items-center justify-center px-8 py-4 text-base font-medium text-white bg-primary dark:bg-primary-dark hover:bg-primary-hover dark:hover:bg-primary rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200"
             >
               Get Started
               <svg
@@ -64,7 +64,7 @@ export default function Hero() {
                 e.preventDefault();
                 document.querySelector('#features')?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="inline-flex items-center justify-center px-8 py-4 text-base font-medium text-ink border-2 border-muted/30 hover:border-primary rounded-lg hover:bg-primary/5 transition-all duration-200"
+              className="inline-flex items-center justify-center px-8 py-4 text-base font-medium text-ink dark:text-ink-dark bg-surface-card dark:bg-surface-card-dark border-2 border-border dark:border-border-dark hover:border-primary dark:hover:border-primary-dark rounded-lg hover:bg-primary/5 dark:hover:bg-primary-dark/10 transition-all duration-200"
             >
               Learn More
             </a>
@@ -73,7 +73,7 @@ export default function Hero() {
       </div>
 
       {/* Decorative element */}
-      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-surface to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-surface dark:from-surface-dark to-transparent" />
     </section>
   );
 }

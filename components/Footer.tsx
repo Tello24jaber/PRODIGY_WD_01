@@ -55,7 +55,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-ink text-ink-dark border-t border-muted/20">
+    <footer className="bg-ink dark:bg-surface-card-dark text-ink-dark border-t border-muted/20 dark:border-border-dark">
       <div className="container py-12 md:py-16">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
           {/* Brand */}
@@ -64,7 +64,7 @@ export default function Footer() {
               href={prodigyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xl font-bold text-primary mb-4 inline-block hover:text-primary-dark transition-colors"
+              className="text-xl font-bold text-primary dark:text-primary-dark mb-4 inline-block hover:text-primary-hover dark:hover:text-primary transition-colors"
             >
               ProdigyTech
             </a>
@@ -75,7 +75,7 @@ export default function Footer() {
               href={prodigyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block mt-4 text-sm text-accent hover:text-accent-dark transition-colors"
+              className="inline-block mt-4 text-sm text-accent dark:text-accent-dark hover:text-accent-dark dark:hover:text-accent transition-colors"
             >
               Visit Prodigy InfoTech →
             </a>
@@ -108,14 +108,14 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-muted/20 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="pt-8 border-t border-muted/20 dark:border-border-dark flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-muted-dark text-sm">
             © {new Date().getFullYear()} ProdigyTech. All rights reserved. | Internship Project for{' '}
             <a 
               href={prodigyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-accent hover:text-accent-dark transition-colors"
+              className="text-accent dark:text-accent-dark hover:text-accent-dark dark:hover:text-accent transition-colors"
             >
               Prodigy InfoTech
             </a>
@@ -129,7 +129,7 @@ export default function Footer() {
                 href={social.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-dark hover:text-primary transition-colors"
+                className="text-muted-dark hover:text-primary dark:hover:text-primary-dark transition-colors"
                 aria-label={`Follow Prodigy InfoTech on ${social.name}`}
               >
                 <svg
@@ -154,7 +154,7 @@ export default function Footer() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
             onClick={scrollToTop}
-            className="fixed bottom-8 right-8 bg-primary hover:bg-primary-dark text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 z-40"
+            className="fixed bottom-8 right-8 bg-primary dark:bg-primary-dark hover:bg-primary-hover dark:hover:bg-primary text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 z-40"
             aria-label="Back to top"
           >
             <svg

@@ -12,23 +12,30 @@ const config: Config = {
       colors: {
         primary: {
           DEFAULT: '#3B82F6',
-          dark: '#2563EB',
+          dark: '#60A5FA',
+          hover: '#2563EB',
         },
         accent: {
           DEFAULT: '#22D3EE',
-          dark: '#06B6D4',
+          dark: '#67E8F9',
         },
         ink: {
           DEFAULT: '#0F172A',
-          dark: '#E5E7EB',
+          dark: '#F1F5F9',
         },
         surface: {
           DEFAULT: '#FFFFFF',
-          dark: '#0B1220',
+          dark: '#0A1628',
+          card: '#F8FAFC',
+          'card-dark': '#152238',
         },
         muted: {
           DEFAULT: '#64748B',
           dark: '#94A3B8',
+        },
+        border: {
+          DEFAULT: '#E2E8F0',
+          dark: '#1E3A5F',
         },
       },
       fontFamily: {

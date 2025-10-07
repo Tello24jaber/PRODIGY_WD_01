@@ -119,13 +119,13 @@ function FeatureCard({ feature, index }: { feature: typeof features[0]; index: n
       initial={{ opacity: 0, y: 50 }}
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="bg-surface border border-muted/20 rounded-2xl p-8 hover:shadow-xl hover:border-primary/30 transition-all duration-300 group"
+      className="bg-surface-card dark:bg-surface-card-dark border border-border dark:border-border-dark rounded-2xl p-8 hover:shadow-xl dark:hover:shadow-2xl dark:hover:shadow-primary-dark/10 hover:border-primary dark:hover:border-primary-dark transition-all duration-300 group"
     >
-      <div className="text-primary mb-4 group-hover:scale-110 transition-transform duration-300">
+      <div className="text-primary dark:text-primary-dark mb-4 group-hover:scale-110 transition-transform duration-300">
         {feature.icon}
       </div>
-      <h3 className="text-xl font-semibold text-ink mb-3">{feature.title}</h3>
-      <p className="text-muted leading-relaxed">{feature.description}</p>
+      <h3 className="text-xl font-semibold text-ink dark:text-ink-dark mb-3">{feature.title}</h3>
+      <p className="text-muted dark:text-muted-dark leading-relaxed">{feature.description}</p>
     </motion.div>
   );
 }
@@ -135,7 +135,7 @@ export default function Features() {
   const isInView = useInView(ref, { once: true, margin: '-100px' });
 
   return (
-    <section id="features" className="py-20 md:py-32 bg-surface">
+    <section id="features" className="py-20 md:py-32 bg-surface dark:bg-surface-dark">
       <div className="container">
         <motion.div
           ref={ref}
@@ -144,10 +144,10 @@ export default function Features() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-ink mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-ink dark:text-ink-dark mb-4">
             Everything You Need
           </h2>
-          <p className="text-lg text-muted max-w-2xl mx-auto">
+          <p className="text-lg text-muted dark:text-muted-dark max-w-2xl mx-auto">
             Powerful features designed to help your business thrive in the digital age.
           </p>
         </motion.div>
